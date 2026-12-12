@@ -1,0 +1,16 @@
+export const palette = {
+    black: '#213D29',
+    green: '#53C34A',
+    greenDark: '#47AB40',
+    greenLight: "#75CD6D",
+    greenLightest: "#008D00",
+    gray: '#B8B8B8',
+    grayLight: "#F6F6F6",
+    white: "#FFFFFF",
+    blackest: "#151517",
+    grayDark: '#59645D',
+    darkGray: '#39393A',
+    grayDarkOpacity: '#59645D45',
+    grayStroke: '#89968C',
+    grayDisabled: '#DFDFDF',
+} as const;

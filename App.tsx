@@ -11,6 +11,8 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import { BroteButton } from './src/components/ui/BroteButton';
+import OnboardingScreen from './src/screens/Onboarding/OnboardingScreen';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -24,14 +26,11 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  const { top } = useSafeAreaInsets();
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View style={[styles.container, { paddingTop: top }]}>
+      <OnboardingScreen />
     </View>
   );
 }
@@ -39,6 +38,7 @@ function AppContent() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+
   },
 });
 
