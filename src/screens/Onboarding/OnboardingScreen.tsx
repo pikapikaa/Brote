@@ -1,19 +1,24 @@
-import { View, Image, StyleSheet, Text } from 'react-native';
+import { View, ToastAndroid, StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../theme/useTheme';
 import { palette } from '../../theme/palette';
 import { BroteButton } from '../../components/ui/BroteButton';
 import FastImage from 'react-native-fast-image';
 import { typography } from '../../theme/typography';
+import TimePicker from '../../components/TimePicker/TimePicker';
+import { useState } from 'react';
 
 const LOGO_SIZE = 133;
 const LOGO_RADIUS = 33;
 const LOGO_ROTATION = '-26.45deg';
 const LOGO_GLOW = `${palette.green}4D`;
+const MIN_QUIT_DATE = new Date('1950-12-14T00:00:00.000Z');
 
 const OnboardingScreen = () => {
     const { colors } = useTheme();
     const { bottom, top } = useSafeAreaInsets();
+
+    const [quitAt, setQuitAt] = useState(() => new Date());
     return (
         <View style={[styles.container,
         { backgroundColor: colors.bg.primary, paddingBottom: 26 + bottom, paddingTop: top + 26 }]}>
@@ -31,7 +36,12 @@ const OnboardingScreen = () => {
                     </View>
                 </View>
             </View>
-            <BroteButton title="Next" />
+            <View style={styles.pickerArea}>
+                <TimePicker value={quitAt} onChange={setQuitAt} minimumDate={MIN_QUIT_DATE} />
+            </View>
+            <BroteButton title="Next" onPress={() => {
+                ToastAndroid.show('Next', ToastAndroid.SHORT);
+            }} />
         </View>
     );
 }
@@ -84,6 +94,11 @@ const styles = StyleSheet.create({
     description: {
         ...typography.body,
         textAlign: 'center',
+    },
+    pickerArea: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
 });
 
