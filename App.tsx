@@ -3,7 +3,7 @@ import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
-import OnboardingScreen from './src/screens/Onboarding/OnboardingScreen';
+import { Navigation } from './src/navigation/navigation';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -23,7 +23,7 @@ function AppContent() {
 
   return (
     <View style={[styles.container]}>
-      <OnboardingScreen />
+      <Navigation />
     </View>
   );
 }

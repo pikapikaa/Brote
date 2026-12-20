@@ -7,6 +7,7 @@ import FastImage from 'react-native-fast-image';
 import { typography } from '../../theme/typography';
 import TimePicker from '../../components/TimePicker/TimePicker';
 import { useState } from 'react';
+import { useNavigation } from '@react-navigation/native';
 
 const LOGO_SIZE = 133;
 const LOGO_RADIUS = 33;
@@ -17,7 +18,7 @@ const MIN_QUIT_DATE = new Date('1950-12-14T00:00:00.000Z');
 const OnboardingScreen = () => {
     const { colors } = useTheme();
     const { bottom, top } = useSafeAreaInsets();
-
+    const navigation = useNavigation();
     const [quitAt, setQuitAt] = useState(() => new Date());
     return (
         <View style={[styles.container,
@@ -40,7 +41,7 @@ const OnboardingScreen = () => {
                 <TimePicker value={quitAt} onChange={setQuitAt} minimumDate={MIN_QUIT_DATE} />
             </View>
             <BroteButton title="Next" onPress={() => {
-                ToastAndroid.show('Next', ToastAndroid.SHORT);
+                navigation.navigate('OnboardingStep2');
             }} />
         </View>
     );
