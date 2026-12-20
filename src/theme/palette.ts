@@ -1,6 +1,7 @@
 export const palette = {
     black: '#213D29',
     green: '#53C34A',
+    greenBorder: '#E8F5E7',
     greenDark: '#47AB40',
     greenLight: "#75CD6D",
     greenLightest: "#008D00",

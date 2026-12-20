@@ -10,6 +10,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useTheme } from '../../theme/useTheme';
+import { typography } from '../../theme/typography';
 
 export type BroteButtonVariant = 'primary' | 'secondary' | 'inactive';
 
@@ -135,9 +136,7 @@ const styles = StyleSheet.create({
     gap: 4,
   },
   label: {
-    fontSize: 18,
-    fontWeight: '600',
-    lineHeight: 22,
+    ...typography.h2,
     textAlign: 'center',
     includeFontPadding: false,
   },
