@@ -26,6 +26,9 @@ export const lightColors = {
         inactiveBg: palette.grayDisabled,
         inactiveText: palette.grayDark,
     },
+    tabBar: {
+        primary: `${palette.white}91`,
+    },
 } as const;
 
 export const darkColors: ThemeColors = {
@@ -54,6 +57,9 @@ export const darkColors: ThemeColors = {
         inactiveBg: palette.darkGray,
         inactiveText: palette.gray,
     },
+    tabBar: {
+        primary: `${palette.darkGray}91`,
+    },
 };
 
 // Единый тип гарантирует, что в обеих темах одинаковый набор ключей
@@ -71,5 +77,8 @@ export type ThemeColors = {
         secondaryText: string;
         inactiveBg: string;
         inactiveText: string;
+    };
+    tabBar: {
+        primary: string;
     };
 };

@@ -17,6 +17,7 @@ export const BroteTabBar = ({
         const icon = _routeName === "Main" ? require("../assets/images/buildings_normal.png") :
             _routeName === "Cash" ? require("../assets/images/finance_normal.png") :
                 require("../assets/images/charts_normal.png");
+                
         return (
             <View
                 style={[
@@ -24,7 +25,7 @@ export const BroteTabBar = ({
                     {
                         backgroundColor: isFocused
                             ? `${colors.button.primaryStart}0D`
-                            : `${colors.button.primaryText}`,
+                            : "transparent",
                     },
                 ]}
             >
@@ -44,8 +45,7 @@ export const BroteTabBar = ({
             style={[
                 styles.container,
                 {
-                    backgroundColor: colors.textInput.primary,
-                    borderTopColor: colors.button.secondaryBorder,
+                    backgroundColor: colors.tabBar.primary,
                     marginBottom: Math.max(insets.bottom, 12) + 26,
                 },
             ]}
@@ -110,7 +110,8 @@ const styles = StyleSheet.create({
     iconPlaceholder: {
         width: 52,
         height: 52,
-        borderRadius: 99,
+        borderRadius: 26,
+        overflow: "hidden",
         alignItems: "center",
         justifyContent: "center",
     },
